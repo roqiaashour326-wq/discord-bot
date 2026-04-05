@@ -122,9 +122,19 @@ exec('timeout 30 node deploy-commands.js', (error, stdout, stderr) => {
 });
 
 // Login to Discord
-const token = 'MTMyNTIyMjU1MzY2ODgxMjk0Mg.GOlDmp.Ge5qWSuiITYDd6ywKhmyxrsqzvyxyA6CSaJdc4';
+const token = 'MTQ4OTk4NzAzMTg1Njg0NDkzMQ.GjLgaU.mc-ae6yL42qNkOXqi3w3YU0v-WEOp3D8jmeCtw';
 
 client.login(token).catch(error => {
     console.error('❌ Failed to login:', error);
     process.exit(1);
+});const { Client, GatewayIntentBits } = require('discord.js');
+
+const client = new Client({
+  intents: [GatewayIntentBits.Guilds]
 });
+
+client.once('ready', () => {
+  console.log(`✅ Logged in as ${client.user.tag}`);
+});
+
+client.login("MTQ4OTk4NzAzMTg1Njg0NDkzMQ.GgVLD8.uBffq0KrIs3OujqE3XbFUtVJYMRy8QTjgz7oyA");
